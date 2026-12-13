@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayley's puppy picker 🐾</title>
+<meta name="description" content="Gareth's toy cockapoo shortlist for Hayley. Watch his message, then pick your favourites.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Hayley's puppy picker 🐾">
+<meta property="og:description" content="12 toy cockapoo puppies near Lincoln. Press play, then pick your favourites.">
+<meta property="og:image" content="assets/pup1.jpg">
+<style>
+:root{--cream:#FFF8EF;--peach:#FFE9D6;--peach2:#F7C9A0;--gold:#E8A33D;--ink:#4A2C1A;--ink2:#7A5A44;--card:#fff;--line:#EBD8C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45;padding-bottom:96px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0 2px}
+.meta{color:var(--ink2);font-size:14px;margin:0 0 14px}
+.hero{background:var(--peach);border:2px solid var(--peach2);border-radius:22px;padding:22px 16px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero h2{margin:0;font-size:28px;line-height:1.2}
+.hero p{margin:0;max-width:520px;font-size:16px}
+.vidbox{width:100%;max-width:360px;aspect-ratio:3/4;background:#000;border-radius:16px;overflow:hidden}
+.vidbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.controls{display:flex;flex-direction:column;gap:10px;margin:22px 0 16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pills .lbl{font-size:13px;color:var(--ink2);font-weight:600;margin-right:2px}
+.pill{border:1.5px solid var(--peach2);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .2s}
+.card.love{border:3px solid var(--gold)}
+.card.maybe{border:2px dashed var(--gold)}
+.card.pass{opacity:.45}
+.photo{display:block;height:300px;background:#f3e6d8}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.row1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.town{font-size:18px;font-weight:700}
+.price{font-size:22px;font-weight:800}
+.sub{font-size:14px;color:var(--ink2)}
+.bits{font-size:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{background:var(--peach);border:1px solid var(--peach2);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.actions button{flex:1;border:1.5px solid var(--peach2);background:#fff;border-radius:12px;padding:10px 6px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.actions button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.adv{font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline}
+.empty{padding:24px;text-align:center;color:var(--ink2)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--peach2);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+.bar button{width:100%;max-width:520px;background:var(--gold);color:#fff;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;cursor:pointer}
+.bar button:disabled{background:#e6d8c8;color:#8a7461;cursor:default}
+.manual{display:none;margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.manual textarea{width:100%;height:220px;font:14px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink)}
+footer{color:var(--ink2);font-size:12px;text-align:center;margin:28px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Hayley's puppy picker 🐾</h1>
+  <p class="meta">12 toy cockapoo adverts · all within 50 miles of Lincoln · checked 13 Dec 2026</p>
+
+  <section class="hero">
+    <h2>Hey Hayley! Press play first 🐾</h2>
+    <p>Gareth has a quick message before you meet the puppies. Then tap ❤️ on the ones you love, 🤔 on the maybes, and send him your top picks.</p>
+    <div class="vidbox"><video controls playsinline preload="metadata" src="assets/gareth-intro.mp4"></video></div>
+  </section>
+
+  <div class="controls">
+    <div class="pills" id="filters"><span class="lbl">Show</span></div>
+    <div class="pills" id="sorts"><span class="lbl">Sort</span></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="manual" id="manual">
+    <strong>Copy this and send it to Gareth</strong>
+    <p class="sub">Your browser blocked the copy button, so press and hold the text, select all and copy.</p>
+    <textarea id="manualText" readonly></textarea>
+  </div>
+
+  <footer>Photos and details come from each advert's own Pets4Homes or Gumtree page and belong to the sellers. Made by Grok Bot on 13 Dec 2026.</footer>
+</div>
+
+<div class="bar"><button id="copyBtn" disabled>Pick some puppies to build your shortlist 🐾</button></div>
+
+<script>
+var PUPS = [{"id":1,"town":"Lincoln","miles":0,"price":1650,"site":"Pets4Homes","gen":"F1","ready":"Ready 15 Jan","now":false,"tested":true,"url":"https://www.pets4homes.co.uk/classifieds/ze5chm6v5-5licensed-health-tested-cockapoo-puppies-lincoln/","bits":["Red toy poodle dad","Black and golden pups"],"badges":["5-star licensed","Both parents PRA clear","£250 non-refundable deposit"],"alt":"Black and golden cockapoo puppies from the Lincoln advert","img":"assets/pup1.jpg"},{"id":2,"town":"Doncaster","miles":31,"price":1000,"site":"Pets4Homes","gen":"F1b","ready":"Ready 24–25 Dec","now":false,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/vm3w1nz0z-f1-boy-toy-cockapoos-doncaster/","bits":["Toy cockapoo","1 black girl left"],"badges":[],"alt":"Black and apricot toy cockapoo puppies from the Doncaster advert","img":"assets/pup2.jpg"},{"id":3,"town":"Doncaster","miles":31,"price":1495,"site":"Pets4Homes","gen":"F1","ready":"Ready 27 Dec","now":false,"tested":true,"url":"https://www.pets4homes.co.uk/classifieds/ofcwifdzj-quality-f1-cockapoos-genetically-health-tested-beautiful-natured-parents-doncaster/","bits":["2 boys left","Toy poodle dad"],"badges":["Health tested, paperwork provided"],"alt":"A litter of cockapoo puppies on a fluffy blanket from the second Doncaster advert","img":"assets/pup3.jpg"},{"id":4,"town":"Aspley, Nottingham","miles":33,"price":950,"site":"Gumtree","gen":"","ready":"Ready now · 8 weeks old","now":true,"tested":false,"url":"https://www.gumtree.com/p/dogs/toy-cockapoos/1805937814","bits":["1 girl","Red toy poodle dad"],"badges":[],"alt":"Apricot toy cockapoo puppy from the Aspley advert","img":"assets/pup4.jpg"},{"id":5,"town":"Nottingham","miles":33,"price":1500,"site":"Pets4Homes","gen":"F1b","ready":"Ready 20 Dec","now":false,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/f4cddqxeb-stunning-f1b-cockapoo-puppies-nottingham/","bits":["6 available","Black toy poodle dad"],"badges":[],"alt":"Cockapoo puppies in a play pen from the Nottingham advert","img":"assets/pup5.jpg"},{"id":6,"town":"Spalding / Sutton Bridge","miles":34,"price":850,"site":"Pets4Homes","gen":"F2","ready":"Ready now","now":true,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/5sbd7gktk-f2-baby-cockapoo-puppies-spalding/","bits":["8 available","Apricot F1 toy cockapoo dad"],"badges":[],"alt":"Cockapoo mum with her puppies from the Spalding F2 advert","img":"assets/pup6.jpg"},{"id":7,"town":"Spalding","miles":34,"price":850,"site":"Pets4Homes","gen":"F1b","ready":"Ready 18 Dec","now":false,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/r0z9kjtxu-cockatoo-puppies-spalding/","bits":["5 left, tan and black","Toy poodle stud dad"],"badges":[],"alt":"A tan cockapoo puppy held up outside from the Spalding F1b advert","img":"assets/pup7.jpg"},{"id":8,"town":"Skegness","miles":37,"price":1200,"site":"Pets4Homes","gen":"F1","ready":"Ready now","now":true,"tested":true,"url":"https://www.pets4homes.co.uk/classifieds/qoeidvfqj-beautiful-f1-cockapoo-puppies-dna-clear-skegness/","bits":["Black girl","Blue merle toy poodle dad"],"badges":["Both parents DNA clear, certificates"],"alt":"Close-up of a black cockapoo puppy with a pink collar from the Skegness advert","img":"assets/pup8.jpg"},{"id":9,"town":"Derby","miles":44,"price":1200,"site":"Pets4Homes","gen":"","ready":"Ready 14 Dec","now":false,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/abzn37o9x-beautiful-toy-cockapoos-derby/","bits":["Toy cockapoo","1 girl left","Toy poodle dad"],"badges":[],"alt":"Cream, tan and black toy cockapoo puppies from the Derby advert","img":"assets/pup9.jpg"},{"id":10,"town":"Barnsley","miles":45,"price":1200,"site":"Pets4Homes","gen":"","ready":"Ready now","now":true,"tested":false,"url":"https://www.pets4homes.co.uk/classifieds/0yzqggkc7-beautiful-cockapoo-puppies-for-sale-barnsley/","bits":["1 black girl left","Both parents toy cockapoos"],"badges":[],"alt":"Lead photo of a cockapoo from the Barnsley advert","img":"assets/pup10.jpg"},{"id":11,"town":"Peterborough","miles":47,"price":1000,"site":"Pets4Homes","gen":"F1b","ready":"Ready now","now":true,"tested":true,"url":"https://www.pets4homes.co.uk/classifieds/lv9-uwomg-beautiful-f1b-cockapoo-puppies-peterborough/","bits":["1 boy and 2 girls","Toy poodle dad"],"badges":["Listed as PRA clear"],"alt":"Lead photo of a grey cockapoo from the Peterborough advert","img":"assets/pup11.jpg"},{"id":12,"town":"Markfield, Leicestershire","miles":49,"price":1500,"site":"Pets4Homes","gen":"F1b","ready":"Ready 17 Jan","now":false,"tested":true,"url":"https://www.pets4homes.co.uk/classifieds/58moajlzr-f1b-toy-cockapoo-markfield/","bits":["6 available","Chocolate toy poodle dad"],"badges":["Parents health tested"],"alt":"A chocolate cockapoo puppy from the Markfield advert","img":"assets/pup12.jpg"}];
+var KEY = "hayley-pup-picks-v1";
+var picks = {};
+try { picks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { picks = {}; }
+var filter = "all", sort = "near";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} }
+function gbp(n){ return "£" + n.toLocaleString("en-GB"); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var FILTERS = [["all","All"],["now","Ready now"],["tested","Health tested / licensed"],["faves","My favourites"]];
+var SORTS = [["near","Nearest first"],["cheap","Cheapest first"]];
+function counts(){
+  var c = {all:PUPS.length, now:0, tested:0, faves:0};
+  PUPS.forEach(function(p){ if(p.now)c.now++; if(p.tested)c.tested++; if(picks[p.id]==="love"||picks[p.id]==="maybe")c.faves++; });
+  return c;
+}
+function renderPills(){
+  var c = counts();
+  var f = document.getElementById("filters"), s = document.getElementById("sorts");
+  f.innerHTML = '<span class="lbl">Show</span>' + FILTERS.map(function(x){ return '<button class="pill" data-f="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+' ('+c[x[0]]+')</button>'; }).join("");
+  s.innerHTML = '<span class="lbl">Sort</span>' + SORTS.map(function(x){ return '<button class="pill" data-s="'+x[0]+'" aria-pressed="'+(sort===x[0])+'">'+x[1]+'</button>'; }).join("");
+}
+function visible(){
+  var l = PUPS.filter(function(p){
+    if(filter==="now") return p.now;
+    if(filter==="tested") return p.tested;
+    if(filter==="faves") return picks[p.id]==="love"||picks[p.id]==="maybe";
+    return true;
+  });
+  l.sort(function(a,b){ return sort==="near" ? (a.miles-b.miles)||(a.price-b.price) : (a.price-b.price)||(a.miles-b.miles); });
+  return l;
+}
+function card(p){
+  var pk = picks[p.id] || "";
+  var dist = p.miles===0 ? "In Lincoln" : "~" + p.miles + " miles from Lincoln";
+  var sub = dist + (p.gen ? " · " + p.gen : "") + " · " + p.ready;
+  var badges = p.badges.map(function(b){ return '<span class="badge">'+esc(b)+'</span>'; }).join("");
+  return '<article class="card '+pk+'">' +
+    '<a class="photo" href="'+p.url+'" target="_blank" rel="noopener noreferrer"><img src="'+p.img+'" alt="'+esc(p.alt)+'" loading="lazy"></a>' +
+    '<div class="body">' +
+      '<div class="row1"><div class="town">'+esc(p.town)+'</div><div class="price">'+gbp(p.price)+'</div></div>' +
+      '<div class="sub">'+esc(sub)+'</div>' +
+      '<div class="bits">🐾 '+esc(p.bits.join(" · "))+'</div>' +
+      (badges ? '<div class="badges">'+badges+'</div>' : '') +
+      '<div class="actions">' +
+        '<button data-id="'+p.id+'" data-pick="love" aria-pressed="'+(pk==="love")+'">❤️ Love</button>' +
+        '<button data-id="'+p.id+'" data-pick="maybe" aria-pressed="'+(pk==="maybe")+'">🤔 Maybe</button>' +
+        '<button data-id="'+p.id+'" data-pick="pass" aria-pressed="'+(pk==="pass")+'">Pass</button>' +
+      '</div>' +
+      '<a class="adv" href="'+p.url+'" target="_blank" rel="noopener noreferrer">View advert on '+p.site+' →</a>' +
+    '</div></article>';
+}
+function summary(){
+  function line(p){ return p.town + " (" + (p.miles===0 ? "Lincoln" : "~"+p.miles+" mi") + ") " + gbp(p.price) + " - " + p.ready + "\n" + p.url; }
+  var loves = PUPS.filter(function(p){ return picks[p.id]==="love"; });
+  var maybes = PUPS.filter(function(p){ return picks[p.id]==="maybe"; });
+  return "Hayley's top picks 🐾\n\n" +
+    (loves.length ? "❤️ LOVE\n" + loves.map(line).join("\n\n") + "\n\n" : "") +
+    (maybes.length ? "🤔 MAYBE\n" + maybes.map(line).join("\n\n") + "\n" : "");
+}
+function renderBar(){
+  var l = PUPS.filter(function(p){return picks[p.id]==="love";}).length;
+  var m = PUPS.filter(function(p){return picks[p.id]==="maybe";}).length;
+  var b = document.getElementById("copyBtn");
+  b.disabled = (l+m)===0;
+  b.textContent = (l+m)===0 ? "Pick some puppies to build your shortlist 🐾" : "Copy my top picks for Gareth (" + l + " ❤️ " + m + " 🤔)";
+}
+function render(){
+  renderPills();
+  var v = visible();
+  document.getElementById("grid").innerHTML = v.length ? v.map(card).join("") : '<div class="empty">Nothing here yet. Tap ❤️ or 🤔 on a puppy to add it.</div>';
+  renderBar();
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("button") : null;
+  if(!t) return;
+  if(t.dataset.f){ filter = t.dataset.f; render(); }
+  else if(t.dataset.s){ sort = t.dataset.s; render(); }
+  else if(t.dataset.pick){
+    var id = t.dataset.id;
+    picks[id] = picks[id]===t.dataset.pick ? "" : t.dataset.pick;
+    if(!picks[id]) delete picks[id];
+    save(); document.getElementById("manual").style.display = "none"; render();
+  }
+});
+function showManual(text){
+  var box = document.getElementById("manual"), ta = document.getElementById("manualText");
+  ta.value = text; box.style.display = "block";
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  ta.focus(); ta.select();
+}
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var text = summary(), btn = this;
+  function ok(){ btn.textContent = "Copied! Paste it to Gareth ✅"; setTimeout(renderBar, 2500); }
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select(); var done = document.execCommand("copy"); document.body.removeChild(ta);
+      if(done){ ok(); return; }
+    } catch (e) {}
+    showManual(text);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+});
+render();
+</script>
+</body>
+</html>
